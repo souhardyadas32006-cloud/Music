@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My music garden</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#1f3a2c"><title>My music garden</title>
 <style>
 body{margin:0;min-height:100vh;background:linear-gradient(160deg,#2f6b45,#123a26 55%,#08200f) fixed;color:#f3fbea;font:1rem Georgia,serif;text-align:center;padding:1rem 1rem 3rem}
 .f{position:fixed;font-size:3.5rem;opacity:.8;pointer-events:none}
@@ -96,4 +96,4 @@ async function add(text){
 (async()=>{const bad=[];for(let n=1;n<=9;n++){
  try{const r=await fetch('my-music-0'+n+'-of-09.html');if(!r.ok)throw 0;await add(await r.text())}catch(e){bad.push(n)}}
  $('status').textContent=bad.length?'Some songs could not load.':'';if(!songs.length)$('t').textContent='No songs found'})();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script></body></html>
